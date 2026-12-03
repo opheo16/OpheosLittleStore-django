@@ -423,9 +423,11 @@
                         <a href="{{ product.get_url }}"
                            class="product-image-wrap">
 
+                            {% if product.images %}
                             <img src="{{ product.images.url }}"
                                  alt="{{ product.product_name }}"
                                  loading="lazy">
+                            {% endif %}
 
                         </a>
 

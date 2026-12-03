@@ -291,14 +291,16 @@
 
         <!-- Search -->
 <div class="col-lg-4 col-md-5 col-12 mobile-search">
-    <form action="#" method="GET" class="cute-search">
+    <form action="{% url 'search' %}" method="GET" class="cute-search">
         <div class="input-group">
             <input type="text"
                    class="form-control"
+                   name="keyword"
+                   value="{{ keyword|default:'' }}"
                    placeholder="Find something cute..."
-                   disabled>
+                   aria-label="Search products">
             <div class="input-group-append">
-                <button class="btn cute-btn" type="button" disabled>
+                <button class="btn cute-btn" type="submit" aria-label="Search">
                     <i class="fa fa-search"></i>
                 </button>
             </div>
@@ -323,12 +325,12 @@
                             </div>
                         </div>
 
-                        <a href="./cart.html" class="cart-link"
+                        <a href="{% url 'cart' %}" class="cart-link"
                            aria-label="Shopping cart">
                             <span class="cart-circle">
                                 <i class="fa fa-shopping-cart"></i>
                             </span>
-                            <span class="cart-badge">0</span>
+                            <span class="cart-badge">{{ cart_count }}</span>
                         </a>
 
                     </div>

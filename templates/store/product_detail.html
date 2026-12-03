@@ -175,10 +175,12 @@
                 <!-- Product Image -->
                 <div class="col-md-6">
                     <div class="product-image-box">
+                        {% if single_product.images %}
                         <img
                             src="{{ single_product.images.url }}"
                             alt="{{ single_product.product_name }}"
                         >
+                        {% endif %}
                     </div>
                 </div>
 
@@ -204,31 +206,64 @@
 
                         <hr style="border-color: #f0e3dd;">
 
-                        <!-- Quantity Selector -->
-                        <label class="quantity-label">
-                            Quantity
-                        </label>
+                        {% if in_cart %}
+                        <p style="display:inline-block; margin-bottom:16px; padding:8px 14px; background:#f2f8f1; color:#4f774d; border:1px solid #d5e6d3; border-radius:8px; font-size:13px; font-weight:600;">
+                            ✓ Already in your cart ({{ cart_quantity }} in cart{% if cart_colors %}: {{ cart_colors|join:", " }}{% endif %})
+                        </p>
+                        {% endif %}
 
-                        <div class="quantity-control">
-                            <button type="button" id="minus-btn"
-                                    aria-label="Decrease quantity">−</button>
+                        <!-- Quantity Selector & Add to Cart -->
+                        {% if single_product.stock <= 0 %}
+                            <p style="display:inline-block; margin-top:12px; padding:9px 14px; background:#F8EEE8; color:#A66B59; border:1px solid #F0E0D7; border-radius:8px; font-size:14px; font-weight:600;">
+                                ● Currently out of stock
+                            </p>
+                        {% elif remaining_stock <= 0 %}
+                            <p style="display:inline-block; margin-top:4px; padding:9px 14px; background:#F8EEE8; color:#A66B59; border:1px solid #F0E0D7; border-radius:8px; font-size:13px; font-weight:600;">
+                                Maximum available stock ({{ single_product.stock }}) is already in your cart.
+                            </p>
+                        {% else %}
+                            <label class="quantity-label">
+                                Quantity
+                            </label>
 
-                            <input type="number" id="quantity"
-                                   name="quantity" value="1"
-                                   min="1" max="99"
-                                   aria-label="Product quantity">
+                            <div class="quantity-control">
+                                <button type="button" id="minus-btn"
+                                        aria-label="Decrease quantity">−</button>
 
-                            <button type="button" id="plus-btn"
-                                    aria-label="Increase quantity">+</button>
-                        </div>
+                                <input type="number" id="quantity"
+                                       name="quantity" value="1"
+                                       min="1" max="{{ remaining_stock }}"
+                                       aria-label="Product quantity">
 
-                        <!-- Add to Cart -->
-                        <a href="./product-detail.html"
-                           class="add-cart-btn"
-                           id="add-cart-btn">
-                            ♡ Add to Cart
-                        </a>
+                                <button type="button" id="plus-btn"
+                                        aria-label="Increase quantity">+</button>
+                            </div>
 
+                            <form action="{% url 'add_cart' single_product.id %}" method="POST" id="add-to-cart-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" id="cart-quantity" value="1">
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                                {% if colors %}
+                                <div class="mt-3">
+                                    <label for="color-select" class="quantity-label">
+                                        Choose Colour
+                                    </label>
+                                    <select name="color" id="color-select" class="form-control" required
+                                            style="max-width: 240px; height: 43px; border: 1px solid #e8d7d0; border-radius: 8px; color: #493a35; background: #fff;">
+                                        <option value="" disabled selected>Select a colour</option>
+                                        {% for color in colors %}
+                                        <option value="{{ color.variation_value }}">{{ color.variation_value|capfirst }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                {% endif %}
+
+                                <button type="submit" class="add-cart-btn">
+                                    ♡ {% if in_cart %}Add More to Cart{% else %}Add to Cart{% endif %}
+                                </button>
+                            </form>
+                        {% endif %}
                         <div class="handmade-note">
                             ♡ Every piece is handmade with care.
                             Made special, just for you!
@@ -254,38 +289,50 @@
     const quantityInput = document.getElementById('quantity');
     const minusBtn = document.getElementById('minus-btn');
     const plusBtn = document.getElementById('plus-btn');
+    const cartQuantity = document.getElementById('cart-quantity');
+    const addToCartForm = document.getElementById('add-to-cart-form');
 
-    minusBtn.addEventListener('click', function () {
-        let quantity = parseInt(quantityInput.value) || 1;
+    if (quantityInput && cartQuantity) {
+        const maxQty = parseInt(quantityInput.getAttribute('max')) || 99;
 
-        if (quantity > 1) {
-            quantityInput.value = quantity - 1;
+        function clampQuantity(val) {
+            const parsed = parseInt(val) || 1;
+            return Math.min(maxQty, Math.max(1, parsed));
         }
-    });
 
-    plusBtn.addEventListener('click', function () {
-        let quantity = parseInt(quantityInput.value) || 1;
-
-        if (quantity < 99) {
-            quantityInput.value = quantity + 1;
+        function updateCartQuantity() {
+            const clamped = clampQuantity(quantityInput.value);
+            quantityInput.value = clamped;
+            cartQuantity.value = clamped;
         }
-    });
 
-    quantityInput.addEventListener('change', function () {
-        let quantity = parseInt(this.value) || 1;
-        this.value = Math.min(99, Math.max(1, quantity));
-    });
+        minusBtn.addEventListener('click', function () {
+            const current = clampQuantity(quantityInput.value);
+            if (current > 1) {
+                quantityInput.value = current - 1;
+            }
+            updateCartQuantity();
+        });
 
-    document.getElementById('add-cart-btn').addEventListener('click',
-        function (event) {
-            event.preventDefault();
+        plusBtn.addEventListener('click', function () {
+            const current = clampQuantity(quantityInput.value);
+            if (current < maxQty) {
+                quantityInput.value = current + 1;
+            }
+            updateCartQuantity();
+        });
 
-            const quantity = quantityInput.value;
+        quantityInput.addEventListener('change', updateCartQuantity);
+        quantityInput.addEventListener('input', function () {
+            if (this.value !== '') {
+                cartQuantity.value = clampQuantity(this.value);
+            }
+        });
 
-            alert('Selected quantity: ' + quantity +
-                  '. Connect this button to your Django cart view to add the product.');
+        if (addToCartForm) {
+            addToCartForm.addEventListener('submit', updateCartQuantity);
         }
-    );
+    }
 </script>
 
 {% endblock %}

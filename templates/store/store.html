@@ -488,11 +488,18 @@
                 <div class="store-results-header">
 
                     <div>
+                        {% if keyword %}
+                        <h3>Results for "{{ keyword }}" ♡</h3>
+                        <p>
+                            Showing handmade treasures matching your search.
+                        </p>
+                        {% else %}
                         <h3>Made Just for You ♡</h3>
                         <p>
                             Discover something lovely for yourself
                             or someone special.
                         </p>
+                        {% endif %}
                     </div>
 
                     <span class="store-count">
@@ -512,9 +519,11 @@
                             <a href="{{ product.get_url }}"
                                class="store-product-image">
 
+                                {% if product.images %}
                                 <img src="{{ product.images.url }}"
                                      alt="{{ product.product_name }}"
                                      loading="lazy">
+                                {% endif %}
 
                             </a>
 
@@ -540,38 +549,70 @@
 
                     </div>
 
+                    {% empty %}
+
+                    <div class="col-12">
+                        <div class="text-center p-5" style="background: #fff; border: 1px dashed #e7c9bd; border-radius: 12px; color: #998177;">
+                            <h5 style="color: #805648;">No handmade treasures found ♡</h5>
+                            <p class="mb-3">
+                                {% if keyword %}
+                                    We couldn't find anything matching "{{ keyword }}". Try another keyword or browse all items.
+                                {% else %}
+                                    No products are available in this category right now.
+                                {% endif %}
+                            </p>
+                            <a href="{% url 'store' %}" class="store-btn">
+                                View All Products
+                            </a>
+                        </div>
+                    </div>
+
                     {% endfor %}
 
                 </div>
 
                 <!-- Pagination -->
-                <nav class="mt-4" aria-label="Page navigation sample">
+                {% if products.has_other_pages %}
+                <nav class="mt-4" aria-label="Store pagination">
 
                     <ul class="pagination store-pagination">
 
+                        {% if products.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ products.previous_page_number }}{% if keyword %}&keyword={{ keyword|urlencode }}{% endif %}">Previous</a>
+                        </li>
+                        {% else %}
                         <li class="page-item disabled">
-                            <a class="page-link" href="#">Previous</a>
+                            <span class="page-link">Previous</span>
                         </li>
+                        {% endif %}
 
-                        <li class="page-item active">
-                            <a class="page-link" href="#">1</a>
-                        </li>
+                        {% for i in products.paginator.page_range %}
+                            {% if products.number == i %}
+                            <li class="page-item active" aria-current="page">
+                                <span class="page-link">{{ i }}</span>
+                            </li>
+                            {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ i }}{% if keyword %}&keyword={{ keyword|urlencode }}{% endif %}">{{ i }}</a>
+                            </li>
+                            {% endif %}
+                        {% endfor %}
 
+                        {% if products.has_next %}
                         <li class="page-item">
-                            <a class="page-link" href="#">2</a>
+                            <a class="page-link" href="?page={{ products.next_page_number }}{% if keyword %}&keyword={{ keyword|urlencode }}{% endif %}">Next</a>
                         </li>
-
-                        <li class="page-item">
-                            <a class="page-link" href="#">3</a>
+                        {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">Next</span>
                         </li>
-
-                        <li class="page-item">
-                            <a class="page-link" href="#">Next</a>
-                        </li>
+                        {% endif %}
 
                     </ul>
 
                 </nav>
+                {% endif %}
 
             </main>
 
