@@ -3,17 +3,17 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 # Create your models here.
 
 class MyAccountManager(BaseUserManager):
-    def create_user(self,first_name, last_name, username,email,password =None):
+    def create_user(self, first_name, last_name, username, email, password=None, phone_number=''):
         if not email:
             raise ValueError('user must have an email address')
         if not username:
-            raise ValueError('user must have an ussername')
+            raise ValueError('user must have an username')
         user = self.model(
-            email = self.normalize_email(email),
-            username= username,
-            first_name = first_name,
-            last_name =last_name,
-
+            email=self.normalize_email(email),
+            username=username,
+            first_name=first_name,
+            last_name=last_name,
+            phone_number=phone_number,
         )
 
         user.set_password(password)

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="background: #fffaf7; padding: 50px 0; min-height: 78vh;">
+    <div class="container">
+        <div class="card mx-auto" style="max-width: 520px; border: 1px solid #f0e0d7; border-radius: 16px; box-shadow: 0 8px 25px rgba(80, 50, 40, 0.05);">
+            <div class="card-body p-4 p-md-5">
+                <h3 style="font-family: Georgia, serif; color: #805648; margin-bottom: 6px;">Create Account ♡</h3>
+                <p style="color: #998177; font-size: 13px; margin-bottom: 24px;">
+                    Join Opheos Little Store to save your details and manage your orders.
+                </p>
+
+                <form action="{% url 'register' %}" method="POST" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="border-radius: 8px; font-size: 13px;">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="form-row">
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">First Name</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                            <small class="text-danger">{{ form.first_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">Last Name</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                            <small class="text-danger">{{ form.last_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">Email Address</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <small class="text-danger">{{ form.email.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">Phone Number</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                            <small class="text-danger">{{ form.phone_number.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">Password</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                            <small class="text-danger">{{ form.password.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label style="color: #72584e; font-size: 13px;">Confirm Password</label>
+                            {{ form.confirm_password }}
+                            {% if form.confirm_password.errors %}
+                            <small class="text-danger">{{ form.confirm_password.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-block mt-2"
+                            style="background: #a66b59; color: #fff; border-radius: 9px; padding: 12px; font-weight: 600;">
+                        Register
+                    </button>
+                </form>
+
+                <p class="text-center mt-4 mb-0" style="font-size: 13px; color: #80675d;">
+                    Already have an account?
+                    <a href="{% url 'login' %}" style="color: #a66b59; font-weight: 600;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

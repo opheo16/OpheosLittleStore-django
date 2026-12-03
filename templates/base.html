@@ -3,8 +3,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="pragma" content="no-cache" />
-<meta http-equiv="cache-control" content="max-age=604800" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 <title>Opheos Little Store</title>
@@ -47,21 +45,7 @@ $(document).ready(function() {
 <!-- navbar -->
 {% include 'includes/navbar.html' %}
 
-{% if messages %}
-<div style="background: #fffaf7; padding-top: 14px;">
-    <div class="container">
-        {% for message in messages %}
-        <div class="alert alert-dismissible fade show mb-0" role="alert"
-             style="background: #f8eee8; border: 1px solid #ead9d1; color: #72584e; border-radius: 10px;">
-            <span>♡ {{ message }}</span>
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="color: #805648;">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        {% endfor %}
-    </div>
-</div>
-{% endif %}
+{% include 'includes/alerts.html' %}
 
 {% block content %}
 <!-- content -->

@@ -314,15 +314,27 @@
                     <div class="d-flex align-items-center justify-content-end">
 
                         <div class="account-links mr-3">
+                            {% if user.is_authenticated %}
+                            <small style="color: #998177;">
+                                Welcome, {{ user.first_name }}!
+                            </small>
+
+                            <div>
+                                <a href="{% url 'dashboard' %}">Dashboard</a>
+                                <span style="color: #d9c5bb;"> | </span>
+                                <a href="{% url 'logout' %}">Logout</a>
+                            </div>
+                            {% else %}
                             <small style="color: #998177;">
                                 Welcome, lovely!
                             </small>
 
                             <div>
-                                <a href="./signin.html">Sign in</a>
+                                <a href="{% url 'login' %}">Sign in</a>
                                 <span style="color: #d9c5bb;"> | </span>
-                                <a href="./register.html">Register</a>
+                                <a href="{% url 'register' %}">Register</a>
                             </div>
+                            {% endif %}
                         </div>
 
                         <a href="{% url 'cart' %}" class="cart-link"

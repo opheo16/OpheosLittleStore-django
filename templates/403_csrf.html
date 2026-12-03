@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="background: #fffaf7; padding: 60px 0; min-height: 75vh;">
+    <div class="container">
+        <div class="card mx-auto text-center" style="max-width: 480px; border: 1px solid #f0e0d7; border-radius: 16px; box-shadow: 0 8px 25px rgba(80, 50, 40, 0.05);">
+            <div class="card-body p-4 p-md-5">
+                <h4 style="font-family: Georgia, serif; color: #805648; margin-bottom: 12px;">
+                    Session Expired — Please Refresh ♡
+                </h4>
+                <p style="color: #72584e; font-size: 14px; line-height: 1.7; margin-bottom: 22px;">
+                    Your security token changed (this usually happens if you signed in or out in another browser tab, or used the back button).
+                    Please reload the page and try again.
+                </p>
+                <a href="{{ request.path }}" class="btn mr-2"
+                   style="background: #a66b59; color: #fff; border-radius: 9px; padding: 10px 20px; font-weight: 600;">
+                    Reload Page
+                </a>
+                <a href="{% url 'login' %}" class="btn"
+                   style="background: #f8eee8; color: #a66b59; border: 1px solid #ead9d1; border-radius: 9px; padding: 10px 20px;">
+                    Go to Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

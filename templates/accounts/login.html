@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="background: #fffaf7; padding: 55px 0; min-height: 78vh;">
+    <div class="container">
+        {% if request.GET.command == 'verification' %}
+        <div class="card mx-auto mb-4" style="max-width: 520px; border: 1px solid #ead9d1; border-radius: 14px; background: #f8eee8;">
+            <div class="card-body text-center p-4" style="color: #72584e;">
+                <h5 style="font-family: Georgia, serif; color: #805648;">Verify Your Email ♡</h5>
+                <p class="mb-0" style="font-size: 14px;">
+                    We have sent an account activation link to <strong>{{ request.GET.email }}</strong>.
+                    Please click the link in your email to activate your account before signing in.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mx-auto" style="max-width: 440px; border: 1px solid #f0e0d7; border-radius: 16px; box-shadow: 0 8px 25px rgba(80, 50, 40, 0.05);">
+            <div class="card-body p-4 p-md-5">
+                <h3 style="font-family: Georgia, serif; color: #805648; margin-bottom: 6px;">Sign In ♡</h3>
+                <p style="color: #998177; font-size: 13px; margin-bottom: 24px;">
+                    Welcome back to Opheos Little Store.
+                </p>
+
+                <form action="{% url 'login' %}" method="POST">
+                    {% csrf_token %}
+                    {% if request.GET.next %}
+                    <input type="hidden" name="next" value="{{ request.GET.next }}">
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label style="color: #72584e; font-size: 13px;">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter Email Address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="color: #72584e; font-size: 13px;">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                    </div>
+
+                    <div class="text-right mb-3">
+                        <a href="{% url 'forgot_password' %}" style="color: #a66b59; font-size: 13px;">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn btn-block"
+                            style="background: #a66b59; color: #fff; border-radius: 9px; padding: 12px; font-weight: 600;">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="text-center mt-4 mb-0" style="font-size: 13px; color: #80675d;">
+                    Don't have an account?
+                    <a href="{% url 'register' %}" style="color: #a66b59; font-weight: 600;">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="background: #fffaf7; padding: 45px 0; min-height: 78vh;">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-md-4 col-lg-3 mb-4">
+                <div class="card" style="border: 1px solid #f0e0d7; border-radius: 14px; overflow: hidden;">
+                    <div class="card-header" style="background: #f8eee8; border-bottom: 1px solid #f0e0d7; color: #805648; font-family: Georgia, serif; font-weight: 600;">
+                        My Account
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'dashboard' %}" class="list-group-item list-group-item-action" style="color: #a66b59; font-weight: 600;">
+                            Dashboard
+                        </a>
+                        <a href="{% url 'store' %}" class="list-group-item list-group-item-action" style="color: #72584e;">
+                            Browse Store
+                        </a>
+                        <a href="{% url 'cart' %}" class="list-group-item list-group-item-action" style="color: #72584e;">
+                            My Cart ({{ cart_count }})
+                        </a>
+                        <a href="{% url 'logout' %}" class="list-group-item list-group-item-action" style="color: #a66b59;">
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-md-8 col-lg-9">
+                <div class="card" style="border: 1px solid #f0e0d7; border-radius: 16px; box-shadow: 0 8px 25px rgba(80, 50, 40, 0.05);">
+                    <div class="card-header" style="background: #f8eee8; border-bottom: 1px solid #f0e0d7; padding: 18px 24px;">
+                        <h4 class="mb-0" style="font-family: Georgia, serif; color: #805648;">
+                            Hello, {{ user.first_name }} {{ user.last_name }} ♡
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3" style="background: #fffaf7; border: 1px solid #f0e0d7; border-radius: 12px;">
+                                    <h6 style="color: #805648; font-weight: 600;">Account Details</h6>
+                                    <p class="mb-1" style="color: #72584e; font-size: 14px;">
+                                        <strong>Email:</strong> {{ user.email }}
+                                    </p>
+                                    <p class="mb-1" style="color: #72584e; font-size: 14px;">
+                                        <strong>Phone:</strong> {{ user.phone_number }}
+                                    </p>
+                                    <p class="mb-0" style="color: #998177; font-size: 13px;">
+                                        Member since {{ user.date_joined|date:"M d, Y" }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3" style="background: #fffaf7; border: 1px solid #f0e0d7; border-radius: 12px;">
+                                    <h6 style="color: #805648; font-weight: 600;">Quick Actions</h6>
+                                    <p style="color: #998177; font-size: 13px;">
+                                        Ready to discover something handmade and special?
+                                    </p>
+                                    <a href="{% url 'store' %}" class="btn btn-sm mr-2"
+                                       style="background: #a66b59; color: #fff; border-radius: 8px; padding: 8px 14px;">
+                                        Explore Store
+                                    </a>
+                                    <a href="{% url 'cart' %}" class="btn btn-sm"
+                                       style="background: #fff; color: #a66b59; border: 1px solid #e7c9bd; border-radius: 8px; padding: 8px 14px;">
+                                        View Cart
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</section>
+{% endblock %}
